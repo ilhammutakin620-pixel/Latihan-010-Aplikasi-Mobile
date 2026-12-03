@@ -1,0 +1,13 @@
+# JANGAN pernah commit file rahasia & environment lokal!
+.env
+service-account.json
+**/service-account.json
+
+# Python & virtual environment
+__pycache__/
+**/__pycache__/
+*.pyc
+venv/
+
+# Folder sementara
+tidak-ada.json/
