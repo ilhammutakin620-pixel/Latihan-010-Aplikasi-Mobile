@@ -75,3 +75,36 @@ pip install -r requirements.txt
 python app.py
 ```
 Server berjalan di `http://localhost:5000` (Web Admin) dan `http://localhost:5000/api/health`.
+
+---
+
+## Dokumentasi Hasil Pengujian
+
+### 1. Halaman Kirim Notifikasi (Web Admin)
+- **URL:** `http://localhost:5000/`
+- **Deskripsi:** Pengisian form kirim notifikasi dengan target **Satu user** (`Muhammad Ilham Muttaqim — 1124160073@global.ac.id · 1 device`), judul, isi pesan, URL gambar, dan data tambahan `kategori=pengumuman`.
+
+![Form Kirim Notifikasi Web Admin](docs/screenshots/01-web-admin-send.jpg)
+
+### 2. Bukti Request & Response (`POST /api/notifications`)
+- **Endpoint:** `POST /api/notifications`
+- **Deskripsi:** Respons API mengembalikan `"success": true`, `"status": 200` dari FCM untuk `1124160073@global.ac.id`, `"sent_count": 1`, dan `"failed_count": 0`.
+
+![Bukti Request & Response Web Admin](docs/screenshots/02-web-admin-response.jpg)
+
+### 3. Halaman Daftar Perangkat (`Device`)
+- **URL:** `http://localhost:5000/devices`
+- **Deskripsi:** Menampilkan perangkat Android terdaftar (`Xiaomi Redmi`) milik `Muhammad Ilham Muttaqim (1124160073@global.ac.id)` beserta potongan FCM token dan waktu aktif terakhir.
+
+![Daftar Device Terdaftar](docs/screenshots/03-web-admin-devices.jpg)
+
+### 4. Halaman Riwayat Notifikasi (`Riwayat`)
+- **URL:** `http://localhost:5000/history`
+- **Deskripsi:** Menampilkan log seluruh notifikasi yang telah dikirim beserta tujuan, status `Push FCM (1 ok)`, dan rasio status baca.
+
+![Riwayat Notifikasi Web Admin](docs/screenshots/04-web-admin-history.jpg)
+
+### 5. Tampilan Notifikasi Masuk di Aplikasi Flutter (HP Android)
+- **Deskripsi:** Notifikasi push dari Web Admin diterima langsung di HP Android dan menampilkan halaman **Detail Notifikasi** bertema *Dark Mode* lengkap dengan gambar, badge `PENGUMUMAN`, serta payload `kategori` dan `notification_id`.
+
+![Detail Notifikasi Flutter Android](docs/screenshots/05-flutter-notification-detail.jpg)
