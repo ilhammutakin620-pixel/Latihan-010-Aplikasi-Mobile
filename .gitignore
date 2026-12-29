@@ -9,5 +9,6 @@ __pycache__/
 *.pyc
 venv/
 
-# Folder sementara
+# Folder sementara & file upload lokal
 tidak-ada.json/
+uploads/

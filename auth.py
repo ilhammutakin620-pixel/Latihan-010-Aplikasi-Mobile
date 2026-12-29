@@ -37,6 +37,13 @@ def require_api_key(view):
     return wrapper
 
 
+def verify_firebase_token_string(token: str) -> dict:
+    """Verifikasi string Firebase ID token dan kembalikan claims-nya."""
+    return id_token.verify_firebase_token(
+        token, _google_request, audience=fcm.get_project_id(), clock_skew_in_seconds=10
+    )
+
+
 def require_firebase_user(view):
     """Setelah lolos, tersedia:
     g.firebase = isi token (uid, email, name, picture, ...)
@@ -50,9 +57,7 @@ def require_firebase_user(view):
             return error("Header Authorization: Bearer <token> wajib dikirim", 401)
         token = header.removeprefix("Bearer ").strip()
         try:
-            claims = id_token.verify_firebase_token(
-                token, _google_request, audience=fcm.get_project_id(), clock_skew_in_seconds=10
-            )
+            claims = verify_firebase_token_string(token)
         except Exception as e:  # token palsu, kedaluwarsa, atau beda project
             return error(f"Firebase ID token tidak valid: {e}", 401)
 
